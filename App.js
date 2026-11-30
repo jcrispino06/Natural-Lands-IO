@@ -41,11 +41,11 @@ function MainScreens(props) {
             return <Ionicons name={iconName} size={size} color={color} />;
           },
 	tabBarActiveTintColor: iconColor,
-   	tabBarInactiveTintColor: 'gray',
+   	tabBarInactiveTintColor: 'dark-green',
     headerShown: false, 
     tabBarStyle: { position: 'absolute' },
     tabBarBackground: () => (
-      <BlurView tint="light" intensity={100} style={StyleSheet.absoluteFill} />
+      <BlurView tint="light" intensity={50} style={[StyleSheet.absoluteFill]} />
     )
   })}>
         <Tab.Screen name="Map" component={MapScreen} />

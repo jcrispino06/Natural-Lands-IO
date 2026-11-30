@@ -2,13 +2,14 @@ import { Text, View, StatusBar, FlatList, StyleSheet, FocusAwareStatusBar, useWi
 import { useEffect, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import {theme} from '../global.js'
+import { textStyles } from '../styles.js';
 
 export function TreeList({route, navigation}) {
     const {height, width, scale, fontScale} = useWindowDimensions();
     const _renderItem = data => {
         return (
             <TouchableOpacity style={styles.row} onPress={()=>{navigation.navigate('TreeInfo', {id: data.item.properties.id})}}>
-                <Text style={{}}>{data.item.properties.id}: Plot {data.item.properties.plot_id} {data.item.properties.common_name} {data.item.properties.status}</Text>
+                <Text style={textStyles.body}>{data.item.properties.id}: Plot {data.item.properties.plot_id} {data.item.properties.common_name} {data.item.properties.status}</Text>
             </TouchableOpacity>
         )
     };
@@ -23,7 +24,7 @@ export function TreeList({route, navigation}) {
       fetch(url)
         .then((response) => response.json())
         .then((responseJson) => {
-          console.log(responseJson)
+        //   console.log(responseJson)
           setTrees(responseJson)
         }).finally(()=>{
           setLoading(false);
@@ -62,6 +63,7 @@ export function TreeList({route, navigation}) {
     return (
     <View style={styles.background}>
         <View style={styles.container}>
+            <SearchBar/>
             <View style={styles.flatlistContainer}>
                 {loading? <ActivityIndicator/>:
                     (<FlatList data={trees.features} keyExtractor={item => item.properties.id} renderItem={_renderItem}/>)

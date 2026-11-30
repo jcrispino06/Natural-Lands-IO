@@ -96,7 +96,7 @@ export function MapScreen({route, navigation}) {
           <MapView style={styles.map}
             region={initialRegion}
             showsUserLocation={true}
-            mapType='hybrid'
+            mapType='satelliteFlyover'
             showsCompass="true"
             cameraZoomRange={{minCenterCoordinateDistance: 0, maxCenterCoordinateDistance: 100000}}>
               <Trees/>
