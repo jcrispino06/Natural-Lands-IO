@@ -1,4 +1,4 @@
-import { Text, View, StatusBar, FlatList, StyleSheet, TouchableOpacity, useWindowDimensions, Dimensions, Pressable} from 'react-native';
+import { Text, View, StatusBar, FlatList, StyleSheet, TouchableOpacity, useWindowDimensions, Dimensions, Pressable, Image} from 'react-native';
 import MapView, { Marker, Geojson } from 'react-native-maps';
 import { Location } from 'expo-location/next';
 import { useState, useEffect } from 'react';
@@ -70,8 +70,9 @@ export function MapScreen({route, navigation}) {
         const plot_id = feature.properties.id;
         console.log(`${plot_id}: ${feature_x}, ${feature_y}`)
         return <Marker key={plot_id} coordinate={{latitude: feature_x,longitude: feature_y}} onPress={()=>{getPlotTrees(plot_id)}}>
-                  <View style={[{backgroundColor: "white"}, styles.plotMarker]}>
-                    <Text>{plot_id}</Text>
+                  <View style={styles.plotMarker}>
+                    {/* <Text>{plot_id}</Text> */}
+                    <Image source={require("./assets/icons/tree.png")} style={{resizeMode: 'contain', width: 50}}/>
                   </View>
                 </Marker>
       })
@@ -84,7 +85,7 @@ export function MapScreen({route, navigation}) {
         const id = feature.properties.id;
         // console.log(`${id}: ${feature_x}, ${feature_y}`)
         return <Marker key={id} coordinate={{latitude: feature_x,longitude: feature_y}}>
-                  <View style={[{backgroundColor: "green", padding: 5, borderRadius: "100%"}]}>
+                  <View style={[{backgroundColor: "green", padding: 10, borderRadius: "100%"}]}>
                   </View>
                 </Marker>
       })
@@ -120,7 +121,9 @@ const styles = StyleSheet.create({
         width: '95%'
     },
     plotMarker: {
-      padding: 10,
-      borderRadius: '100%'
+      flex: 1
+      // padding: 10,
+      // borderRadius: '20%',
+      // backgroundColor: '#F1E9D2'
     }
 })
