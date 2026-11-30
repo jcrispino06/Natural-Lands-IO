@@ -85,7 +85,7 @@ export function MapScreen({route, navigation}) {
         const id = feature.properties.id;
         // console.log(`${id}: ${feature_x}, ${feature_y}`)
         return <Marker key={id} coordinate={{latitude: feature_x,longitude: feature_y}}>
-                  <View style={[{backgroundColor: "green", padding: 10, borderRadius: "100%"}]}>
+                  <View style={[{backgroundColor: "rgba(6, 184, 0, 0.50)", padding: 5, borderRadius: "100%", borderColor: "#000", borderWidth: 4}]}>
                   </View>
                 </Marker>
       })
@@ -97,7 +97,8 @@ export function MapScreen({route, navigation}) {
             region={initialRegion}
             showsUserLocation={true}
             mapType='hybrid'
-            showsCompass="true">
+            showsCompass="true"
+            cameraZoomRange={{minCenterCoordinateDistance: 0, maxCenterCoordinateDistance: 100000}}>
               <Trees/>
               <Plots/>
           </MapView>
