@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import {theme} from '../global.js'
 import { textStyles } from '../styles.js';
+import { Dropdown } from 'react-native-element-dropdown'; 
 
 export function TreeList({route, navigation}) {
     const {height, width, scale, fontScale} = useWindowDimensions();
@@ -14,7 +15,7 @@ export function TreeList({route, navigation}) {
         )
     };
     const _renderPlotItem = data => {
-        return <TouchableOpacity style={[styles.shadow, styles.plotRow]}>
+        return <TouchableOpacity style={[styles.shadow, styles.plotRow]} activeOpacity={0.3}>
                     <Text style={[textStyles.title, {textAlign: 'center'}]}>{data.item.properties.id}</Text>
                 </TouchableOpacity> 
     }
@@ -25,6 +26,8 @@ export function TreeList({route, navigation}) {
     const [plots, setPlots] = useState({features:[]});
     const [loading, setLoading] = useState(true);
     const [plotView, setPlotView] = useState(true);
+    const [currentView, setCurrentView] = useState("Plots");
+    const [dropdownFocus, setDropdownFocus] = useState(false) 
 
     const getTrees = async () =>{
       const url = "https://ic-research2.eastus.cloudapp.azure.com:21963/app/trees";
@@ -46,7 +49,7 @@ export function TreeList({route, navigation}) {
       fetch(url)
         .then((response) => response.json())
         .then((responseJson) => {
-          console.log(responseJson);
+          //console.log(responseJson);
           setPlots(responseJson)
         }).finally(()=>{
           setLoading(false);
@@ -61,11 +64,26 @@ export function TreeList({route, navigation}) {
         getPlots();
     }, [])
 
+
     const SearchBar = () => {
+        const dropdownOptions = [
+            { label: 'Plots', value: 'Plots' },
+            { label: 'Trees', value: 'Trees' },
+        ]   
         return (
-            <View style={styles.search}>
-                <TextInput style={[styles.searchButtons, {flex: 4}]} placeholder='Search'></TextInput>
-                <TouchableOpacity onPress={()=>{setFilterSelect(true)}} style={[styles.filterButton, {flex: 1}]}><Text style={{fontSize: 20, flex: 1, textAlign: 'center'}}>Filter</Text></TouchableOpacity>
+            <View style={[styles.search]}>
+                <TextInput style={[styles.searchButtons, {flex: 4}, textStyles.body]} placeholder='Search'/>
+                <Dropdown style={[styles.dropdown, dropdownFocus && { borderColor: 'blue' }]} 
+                          data={dropdownOptions}
+                          placeholder={currentView}
+                          placeholderStyle={[textStyles.body]}
+                          selectedTextStyle={textStyles.body}
+                          onChange={item => {
+                            setCurrentView(item.value);
+                            setDropdownFocus(false);
+                          }}
+                          value={currentView}
+                          labelField="label"/>
             </View>
         )
     }
@@ -83,11 +101,26 @@ export function TreeList({route, navigation}) {
         )
     }
 
+    const sortPlotFeatures = (a, b) => {
+        const a_id = a.properties.id;
+        const b_id = b.properties.id;
+        if (a_id < b_id){
+            return -1;
+        } else if (a_id > b_id) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
     const MainView = () => {
         if (!loading){
-            if (plotView){
+            if (currentView == "Plots"){
                 return (
-                    <FlatList data={plots.features.sort((a,b)=>{return a.properties.id.length - b.properties.id.length})} keyExtractor={item=>item.properties.id} renderItem={_renderPlotItem} numColumns={2}/>
+                    <FlatList data={plots.features.sort(sortPlotFeatures).sort((a,b)=>{return a.properties.id.length - b.properties.id.length})} 
+                            keyExtractor={item=>item.properties.id} 
+                            renderItem={_renderPlotItem} 
+                            numColumns={2}/>
                 )
             } else {
                 return <FlatList data={trees.features} keyExtractor={item => item.properties.id} renderItem={_renderTreeItem}/>
@@ -104,7 +137,6 @@ export function TreeList({route, navigation}) {
             <View style={styles.flatlistContainer}>
                 <MainView/>
             </View> 
-            <FilterMenu/>
         </View>
     </View>
   );
@@ -128,15 +160,12 @@ const styles = StyleSheet.create({
     search: {
         flex: 1,
         flexDirection: "row",
-        width: '95%',
-        marginTop: 0,
-        fontSize: 20,
-        gap: 20
+        gap: "5%",
+        width: '90%',
     },
     searchButtons: {
         backgroundColor: colors.button,
-        fontSize: 20,
-        padding: 20,
+        paddingHorizontal: 10,
         borderRadius: 10
     },
     filterButton: {
@@ -152,19 +181,19 @@ const styles = StyleSheet.create({
     },
     row: {
         flex: 1,
-        fontSize: 20,
         padding: 10,
-        width: undefined,
+        width: '95%',
         marginBottom: 10,
+        marginHorizontal: 10,
         backgroundColor: '#DDDDDD',
         borderRadius: 10,
     },
     plotRow: {
         flex: 1,
-        width: '25%',
+        width: '95%',
         backgroundColor: '#DDDDDD',
         margin: 10,
-        padding: '10%',
+        paddingVertical: '18%',
         borderRadius: 10,
     },
     shadow: {
@@ -184,7 +213,13 @@ const styles = StyleSheet.create({
             width: 0,
             height: 2
         },
-    }
+    },
+    dropdown: {
+        flex: 2,
+        backgroundColor: colors.button,
+        borderRadius: 10,
+        paddingHorizontal: 8,
+    },
 }
 )
 
