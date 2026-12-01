@@ -5,6 +5,6 @@ export const textStyles = StyleSheet.create({
         fontSize: 25
     },
     body: {
-        fontSize: 14
+        fontSize: 20
     }
 })
