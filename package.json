@@ -16,6 +16,7 @@
     "express": "^5.3.0",
     "react": "19.3.0",
     "react-native": "0.88.1",
+    "react-native-element-dropdown": "^2.12.4",
     "react-native-maps": "^1.29.11",
     "react-native-safe-area-context": "~5.10.1",
     "react-native-screens": "~4.30.0",
