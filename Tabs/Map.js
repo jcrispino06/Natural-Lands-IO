@@ -2,6 +2,7 @@ import { Text, View, StatusBar, FlatList, StyleSheet, TouchableOpacity, useWindo
 import MapView, { Marker, Geojson } from 'react-native-maps';
 import { Location } from 'expo-location/next';
 import { useState, useEffect } from 'react';
+import { textStyles } from '../styles';
 
 const {width, height} = Dimensions.get('window');
 // 42°25'11.84"N 76°29'37.84"W
@@ -68,11 +69,11 @@ export function MapScreen({route, navigation}) {
         const feature_x = feature.geometry.coordinates[1];
         const feature_y = feature.geometry.coordinates[0];
         const plot_id = feature.properties.id;
-        console.log(`${plot_id}: ${feature_x}, ${feature_y}`)
+        //console.log(`${plot_id}: ${feature_x}, ${feature_y}`)
         return <Marker key={plot_id} coordinate={{latitude: feature_x,longitude: feature_y}} onPress={()=>{getPlotTrees(plot_id)}}>
                   <View style={styles.plotMarker}>
-                    {/* <Text>{plot_id}</Text> */}
                     <Image source={require("./assets/icons/tree.png")} style={{resizeMode: 'contain', width: 50}}/>
+                    {/* <Text style={[textStyles.title, {color: "white"}]}>{plot_id}</Text> */}
                   </View>
                 </Marker>
       })
@@ -84,8 +85,9 @@ export function MapScreen({route, navigation}) {
         const feature_y = feature.geometry.coordinates[0];
         const id = feature.properties.id;
         // console.log(`${id}: ${feature_x}, ${feature_y}`)
-        return <Marker key={id} coordinate={{latitude: feature_x,longitude: feature_y}}>
+        return <Marker key={id} coordinate={{latitude: feature_x,longitude: feature_y}} onPress={()=>{navigation.navigate('TreeInfo', {id: id})}}>
                   <View style={[{backgroundColor: "rgba(6, 184, 0, 0.50)", padding: 5, borderRadius: "100%", borderColor: "#000", borderWidth: 4}]}>
+                    <Text style={[]}>{id}</Text>
                   </View>
                 </Marker>
       })
@@ -98,7 +100,7 @@ export function MapScreen({route, navigation}) {
             showsUserLocation={true}
             mapType='satelliteFlyover'
             showsCompass="true"
-            cameraZoomRange={{minCenterCoordinateDistance: 0, maxCenterCoordinateDistance: 100000}}>
+            cameraZoomRange={{minCenterCoordinateDistance: 50, maxCenterCoordinateDistance: 50000}}>
               <Trees/>
               <Plots/>
           </MapView>
