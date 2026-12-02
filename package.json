@@ -18,6 +18,7 @@
     "react-native": "0.88.1",
     "react-native-element-dropdown": "^2.12.4",
     "react-native-maps": "^1.29.11",
+    "react-native-permissions": "^5.7.0",
     "react-native-safe-area-context": "~5.10.1",
     "react-native-screens": "~4.30.0",
     "react-native-vector-icons": "^10.3.0",
