@@ -29,17 +29,17 @@ export const TreeInfo = (props) => {
     },[])
 
     const _renderMeasurements = (data) => {
-        return <Text>{data.item.username} for {data.item.groupid} at {data.item.timestamp}: {data.item.measurement}</Text>
+        return <Text>By {data.item.username} for {data.item.groupid} at {data.item.timestamp}: {data.item.measurement}</Text>
     }
 
     return (
     <View style={styles.background}>
-        <View style={styles.container}>
+        <View style={[styles.container, {flex: 1}]}>
             <TouchableOpacity onPress={()=>{props.navigation.pop()}}>
                 <Text>Back</Text>
             </TouchableOpacity>
         </View>
-        <View style={styles.container}>
+        <View style={[styles.container, {flex: 2}]}>
             <Text style={textStyles.title}>{treeInfo.id}</Text>
             <FlatList data={treeInfo.measurements} 
                     keyExtractor={(item)=>{return (`${item.username}${item.groupid}${item.timestamp}`)}}
@@ -55,7 +55,6 @@ const styles = StyleSheet.create({
         backgroundColor: "white"
     },
     container: {
-        flex: 1,
         backgroundColor: "white",
         alignItems: 'center',
         marginTop: 60,
