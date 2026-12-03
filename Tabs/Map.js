@@ -1,8 +1,8 @@
 import { Text, View, StatusBar, FlatList, StyleSheet, TouchableOpacity, useWindowDimensions, Dimensions, Pressable, Image} from 'react-native';
 import MapView, { Marker, Geojson } from 'react-native-maps';
-import { Location } from 'expo-location/next';
 import { useState, useEffect } from 'react';
 import { textStyles } from '../styles';
+import * as Location from 'expo-location';
 
 const {width, height} = Dimensions.get('window');
 // 42°25'11.84"N 76°29'37.84"W
@@ -28,6 +28,22 @@ export function MapScreen({route, navigation}) {
     const [plots, setPlots] = useState({features:[]});
     const [trees, setTrees] = useState({features:[]});
     const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+      async function getCurrentLocation() {
+        
+        let { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== 'granted') {
+          setErrorMsg('Permission to access location was denied');
+          return;
+        }
+
+        let location = await Location.getCurrentPositionAsync({});
+        setLocation(location);
+      }
+
+      getCurrentLocation();
+    }, []);
 
     const getPlots = async () =>{
       const url = "https://ic-research2.eastus.cloudapp.azure.com:21963/app/plots";
