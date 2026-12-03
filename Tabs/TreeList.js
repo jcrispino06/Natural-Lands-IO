@@ -9,14 +9,15 @@ export function TreeList({route, navigation}) {
     const {height, width, scale, fontScale} = useWindowDimensions();
     const _renderTreeItem = data => {
         return (
-            <TouchableOpacity style={styles.row} onPress={()=>{navigation.navigate('TreeInfo', {id: data.item.properties.id})}}>
+            <TouchableOpacity style={[styles.row, styles.shadow]} onPress={()=>{navigation.navigate('TreeInfo', {id: data.item.properties.id})}}>
                 <Text style={textStyles.body}>{data.item.properties.id}: Plot {data.item.properties.plot_id} {data.item.properties.common_name} {data.item.properties.status}</Text>
             </TouchableOpacity>
         )
     };
     const _renderPlotItem = data => {
         return <TouchableOpacity style={[styles.shadow, styles.plotRow]} activeOpacity={0.3}>
-                    <Text style={[textStyles.title, {textAlign: 'center'}]}>{data.item.properties.id}</Text>
+                    <Text style={[textStyles.title, {paddingHorizontal: 10, textAlign: "center"}]}>{data.item.properties.id}</Text>
+                    <Text style={[textStyles.body, {paddingHorizontal: 10}]}>{`\nForest: ${data.item.properties.forest}\nReserve: ${data.item.properties.reserve}`}</Text>
                 </TouchableOpacity> 
     }
     const [moreTreeInfo, setTreeInfo] = useState(false);
@@ -26,8 +27,9 @@ export function TreeList({route, navigation}) {
     const [plots, setPlots] = useState({features:[]});
     const [loading, setLoading] = useState(true);
     const [plotView, setPlotView] = useState(true);
-    const [currentView, setCurrentView] = useState("Plots");
-    const [dropdownFocus, setDropdownFocus] = useState(false) 
+    const [currentView, setCurrentView] = useState("Trees");
+    const [dropdownFocus, setDropdownFocus] = useState(false);
+    const [searchTerm, setSearchTerm] = useState(null);
 
     const getTrees = async () =>{
       const url = "https://ic-research2.eastus.cloudapp.azure.com:21963/app/trees";
@@ -113,6 +115,10 @@ export function TreeList({route, navigation}) {
         }
     }
 
+    const sortTreeFeatures = (a, b) => {
+        return a.properties.id - b.properties.id;
+    }
+
     const MainView = () => {
         if (!loading){
             if (currentView == "Plots"){
@@ -120,10 +126,12 @@ export function TreeList({route, navigation}) {
                     <FlatList data={plots.features.sort(sortPlotFeatures).sort((a,b)=>{return a.properties.id.length - b.properties.id.length})} 
                             keyExtractor={item=>item.properties.id} 
                             renderItem={_renderPlotItem} 
-                            numColumns={2}/>
+                            numColumns={1}/>
                 )
             } else {
-                return <FlatList data={trees.features} keyExtractor={item => item.properties.id} renderItem={_renderTreeItem}/>
+                return <FlatList data={trees.features.sort(sortTreeFeatures)} 
+                                keyExtractor={item => item.properties.id} 
+                                renderItem={_renderTreeItem}/>
             }
         } else {
             return <ActivityIndicator/>
@@ -154,7 +162,7 @@ const styles = StyleSheet.create({
         backgroundColor: colors.background,
         alignItems: 'center',
         marginTop: 60,
-        marginBottom: "21%",
+        marginBottom: "0%",
         gap: 20
     },
     search: {
@@ -183,7 +191,7 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: 10,
         width: '95%',
-        marginBottom: 10,
+        marginBottom: 20,
         marginHorizontal: 10,
         backgroundColor: '#DDDDDD',
         borderRadius: 10,
@@ -193,7 +201,7 @@ const styles = StyleSheet.create({
         width: '95%',
         backgroundColor: '#DDDDDD',
         margin: 10,
-        paddingVertical: '18%',
+        paddingVertical: '14%',
         borderRadius: 10,
     },
     shadow: {
