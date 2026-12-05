@@ -10,12 +10,12 @@ export function TreeList({route, navigation}) {
     const _renderTreeItem = data => {
         return (
             <TouchableOpacity style={[styles.row, styles.shadow]} onPress={()=>{navigation.navigate('TreeInfo', {id: data.item.properties.id})}}>
-                <Text style={textStyles.body}>{data.item.properties.id}: Plot {data.item.properties.plot_id} {data.item.properties.common_name} {data.item.properties.status}</Text>
+                <Text style={[textStyles.body, {}]}>Tag: {data.item.properties.id} {'\n'}Plot: {data.item.properties.plot_id} {'\n'}Common Name: {data.item.properties.common_name} {'\n'}Status: {data.item.properties.status}</Text>
             </TouchableOpacity>
         )
     };
     const _renderPlotItem = data => {
-        return <TouchableOpacity style={[styles.shadow, styles.plotRow]} activeOpacity={0.3}>
+        return <TouchableOpacity style={[styles.shadow, styles.plotRow]} activeOpacity={0.3} onPress={()=>{navigation.navigate('PlotInfo', {id: data.item.properties.id, forest: data.item.properties.forest, reserve: data.item.properties.reserve})}}>
                     <Text style={[textStyles.title, {paddingHorizontal: 10, textAlign: "center"}]}>{data.item.properties.id}</Text>
                     <Text style={[textStyles.body, {paddingHorizontal: 10}]}>{`\nForest: ${data.item.properties.forest}\nReserve: ${data.item.properties.reserve}`}</Text>
                 </TouchableOpacity> 
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     flatlistContainer: {
         flex: 12,
         alignItems: 'right',
-        width: '95%'
+        width: '95%',
     },
     row: {
         flex: 1,
