@@ -4,6 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { BlurView } from 'expo-blur';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { useState } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 // Screens
 import {MapScreen} from './Tabs/Map.js';
@@ -16,6 +17,7 @@ import {TreeInfo} from './Tabs/TreeInfo.js';
 import { connect, Provider } from 'react-redux';
 import store from './Tabs/redux/store.js';
 import { createStackNavigator } from '@react-navigation/stack';
+import { PlotInfo } from './Tabs/PlotInfo.js';
 
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
@@ -73,6 +75,7 @@ function App() {
         {/* <Stack.Screen name="LoginScreen" component={LoginScreen}/> */}
         <Stack.Screen name="MainScreens" component={MainScreens}/>
         <Stack.Screen name="TreeInfo" component={TreeInfo}/>
+        <Stack.Screen name="PlotInfo" component={PlotInfo}/>
       </Stack.Navigator>
     </NavigationContainer>
     </Provider>
