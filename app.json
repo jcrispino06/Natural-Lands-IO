@@ -10,7 +10,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.jcrispino.Natural-Lands-IO",
       "infoPlist": {
-        "NSLocationWhenInUse":"REASON"
+        "NSLocationWhenInUse": "REASON"
       }
     },
     "android": {
@@ -26,10 +26,13 @@
     },
     "plugins": [
       "expo-maps",
-      ["expo-location",      
-      {
+      [
+        "expo-location",
+        {
           "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
-      }]
+        }
+      ],
+      "expo-font"
     ]
-    }
   }
+}
