@@ -7,10 +7,10 @@ import * as Location from 'expo-location';
 const {width, height} = Dimensions.get('window');
 // 42°25'11.84"N 76°29'37.84"W
 const ASPECT_RATIO = width / height;
-const LATITUDE = 42.4156742845761731
-const LONGITUDE = -76.4908316048417808
-const LATITUDE_DELTA = 0.0279374839377;
-const LONGITUDE_DELTA = 0.0158212023713;
+const LATITUDE = 42.4175925344725
+const LONGITUDE = -76.4930895447875
+const LATITUDE_DELTA = 0.0002;
+const LONGITUDE_DELTA = 0.0001;
 const SPACE = 0.01;
 
 export function MapScreen({route, navigation}) {
@@ -23,10 +23,12 @@ export function MapScreen({route, navigation}) {
       longitudeDelta: LONGITUDE_DELTA,
     };
 
+
     const [location, setLocation] = useState({latitude: 42.4175848046414, longitude: -76.4931491097811});
     const [errorMsg, setErrorMsg] = useState();
     const [plots, setPlots] = useState({features:[]});
     const [trees, setTrees] = useState({features:[]});
+    const [paths, setPaths] = useState();
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -78,6 +80,7 @@ export function MapScreen({route, navigation}) {
 
     useEffect(()=>{
       getPlots();
+      getPlotTrees('V');
     }, [])
 
     function Plots(props){
@@ -114,9 +117,9 @@ export function MapScreen({route, navigation}) {
           <MapView style={styles.map}
             region={initialRegion}
             showsUserLocation={true}
-            mapType='satelliteFlyover'
+            mapType='hybrid'
             showsCompass="true"
-            cameraZoomRange={{minCenterCoordinateDistance: 50, maxCenterCoordinateDistance: 50000}}>
+            cameraZoomRange={{minCenterCoordinateDistance: 5, maxCenterCoordinateDistance: 50000}}>
               <Trees/>
               <Plots/>
           </MapView>
