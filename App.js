@@ -58,16 +58,6 @@ function MainScreens(props) {
 }
 
 function App() {
-  const [treeData, setTreeData] = useState(null);
-
-  const colors = {
-    background: '#91AE6E',
-    button: '#F2F2F2',
-    valid: '#689D4B',
-    invalid: '#D96868'
-  }
-  const [theme, setTheme] = useState(colors);
-
   return (
     <Provider store={store}>
     <NavigationContainer>
