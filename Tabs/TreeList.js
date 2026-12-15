@@ -9,7 +9,8 @@ export function TreeList({route, navigation}) {
     const {height, width, scale, fontScale} = useWindowDimensions();
     const _renderTreeItem = data => {
         return (
-            <TouchableOpacity style={[styles.row, styles.shadow]} onPress={()=>{navigation.navigate('TreeInfo', {id: data.item.properties.id})}}>
+            <TouchableOpacity style={[styles.row, styles.shadow]} 
+                onPress={()=>{navigation.navigate('TreeInfo', {id: data.item.properties.id, name: data.item.properties.common_name, plot_id: data.item.properties.plot_id, status: data.item.properties.status})}}>
                 <Text style={[textStyles.body, {}]}>Tag: {data.item.properties.id} {'\n'}Plot: {data.item.properties.plot_id} {'\n'}Common Name: {data.item.properties.common_name} {'\n'}Status: {data.item.properties.status}</Text>
             </TouchableOpacity>
         )
